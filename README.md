@@ -50,11 +50,9 @@ writers/                Safe writer for approved generated test files
 
 ## Requirements
 
-- macOS or Linux
 - Python 3.11 or newer
 - A Jira account with API access
 - A Google Gemini API key
-- Internet access for Jira and Gemini
 - Playwright browsers for UI tests
 
 ## Installation
@@ -62,7 +60,7 @@ writers/                Safe writer for approved generated test files
 ```bash
 cd agentic-qa-platform
 python3 -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate (For mac) you can clone to windows too and run
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 python -m playwright install
@@ -101,7 +99,7 @@ Acceptance criteria should be formatted as an ordered or unordered list.
 ## Run the complete workflow
 
 ```bash
-PYTHONPATH=. python tests/manual/run_requirement_workflow.py SCRUM-5
+PYTHONPATH=. python tests/manual/run_requirement_workflow.py issue key e.g SCRUM-5
 ```
 
 The workflow first asks you to approve or reject the requirement analysis. If approved, it generates test code and asks for a second approval before writing and executing tests.
@@ -109,7 +107,7 @@ The workflow first asks you to approve or reject the requirement analysis. If ap
 ## Run requirement analysis only
 
 ```bash
-PYTHONPATH=. python tests/manual/run_requirement_analysis.py SCRUM-5
+PYTHONPATH=. python tests/manual/run_requirement_analysis.py issue key e.g SCRUM-5
 ```
 
 ## Run tests
